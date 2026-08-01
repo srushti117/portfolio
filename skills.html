@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skills | Srushti Dongare</title>
+  <meta name="description" content="Technologies and expertise — AI/ML, programming languages, web frameworks, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,900;1,900&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { padding: 0 0 6rem; position: relative; }
+
+    .blob { position: fixed; border-radius: 50%; filter: blur(80px); opacity: 0.25; pointer-events: none; z-index: 0; }
+    .blob1 { width: 400px; height: 400px; background: var(--red); top: -80px; right: -100px; animation: drift 9s ease-in-out infinite alternate; }
+    .blob2 { width: 300px; height: 300px; background: var(--red-deep); bottom: 100px; left: -80px; animation: drift 12s ease-in-out infinite alternate-reverse; }
+    .blob3 { width: 220px; height: 220px; background: var(--red); top: 45%; right: 4%; animation: drift 10s ease-in-out infinite alternate; }
+    @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(20px,24px) scale(1.09); } }
+
+    .inner { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+    .skills-hero { text-align: center; padding: 150px 0 2.5rem; }
+
+    .count-bar {
+      display: flex; align-items: center; justify-content: center; gap: 2.2rem;
+      margin: 0 auto 3.8rem; background: var(--white);
+      border: 1.5px solid rgba(200,16,46,0.15); border-radius: 99px;
+      padding: 1rem 2.5rem; width: fit-content;
+      box-shadow: 0 4px 24px rgba(200,16,46,0.08);
+      animation: fadeUp 0.6s ease both 0.1s;
+    }
+    .count-item { text-align: center; }
+    .count-num { font-family: var(--font-serif); font-size: 1.9rem; color: var(--red); line-height: 1; }
+    .count-lbl { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-35); margin-top: 0.3rem; }
+    .count-sep { width: 1px; height: 32px; background: linear-gradient(to bottom, transparent, rgba(200,16,46,0.2), transparent); }
+
+    .section { margin-bottom: 3rem; animation: fadeUp 0.5s ease both; }
+    .sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 1.1rem; }
+    .sec-icon {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: var(--red); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(200,16,46,0.3);
+    }
+    .sec-title { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red-deep); }
+    .sec-line { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(200,16,46,0.25), transparent); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+
+    .skill-card {
+      background: var(--white); border: 1.5px solid rgba(200,16,46,0.12);
+      border-radius: 20px; padding: 1.2rem 1.2rem 1rem;
+      position: relative; overflow: hidden;
+      transition: transform 0.25s cubic-bezier(.34,1.56,.64,1), box-shadow 0.25s ease, border-color 0.25s;
+      animation: popIn 0.45s ease both;
+    }
+    @keyframes popIn { 0% { opacity: 0; transform: scale(.85); } 70% { transform: scale(1.04); } 100% { opacity: 1; transform: scale(1); } }
+    .card-stripe {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: var(--red); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.25s ease; border-radius: 0 0 20px 20px;
+    }
+    .skill-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 14px 40px rgba(200,16,46,0.15); border-color: rgba(200,16,46,0.35); }
+    .skill-card:hover .card-stripe { transform: scaleX(1); }
+    .skill-card:hover .ci { animation: wiggle 0.4s ease; }
+    .skill-card:hover .cn { color: var(--red); }
+    .ci { font-size: 1.6rem; margin-bottom: 0.5rem; display: inline-block; }
+    .cn { font-size: 0.88rem; font-weight: 700; color: var(--black); margin-bottom: 0.28rem; transition: color 0.2s; }
+    .cd { font-size: 0.73rem; color: var(--ink-55); line-height: 1.6; }
+    @keyframes wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag {
+      background: var(--white); border: 1.5px solid rgba(200,16,46,0.15); border-radius: 99px;
+      padding: 0.48rem 1.15rem; display: flex; align-items: center; gap: 7px;
+      font-size: 0.83rem; font-weight: 600; color: var(--ink-70);
+      transition: all 0.22s cubic-bezier(.34,1.56,.64,1); animation: popIn 0.45s ease both;
+    }
+    .tag:hover { border-color: var(--red); color: var(--red); transform: translateY(-3px) scale(1.06); box-shadow: 0 5px 16px rgba(200,16,46,0.15); }
+    .tag:hover .ti { animation: wiggle 0.4s ease; }
+
+    @media (max-width: 600px) {
+      .skills-hero { padding: 120px 0 2rem; }
+      .grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 10px; }
+      .count-bar { gap: 1.2rem; padding: 0.8rem 1.5rem; }
+      .count-num { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">Srushti</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="aboutme.html">About</a></li>
+    <li><a href="skills.html" class="active">Skills</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+<div class="nav-backdrop" id="navBackdrop"></div>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<div class="inner">
+
+  <div class="skills-hero">
+    <span class="eyebrow">Portfolio</span>
+    <h1 class="page-title">My <em>Skills</em></h1>
+    <p class="page-subtitle" style="margin-left:auto;margin-right:auto;">Technologies &amp; expertise I bring to every project</p>
+  </div>
+
+  <div class="count-bar" id="count-bar"></div>
+
+  <div class="section" style="animation-delay:.08s">
+    <div class="sec-head"><div class="sec-icon">🧠</div><span class="sec-title">AI &amp; Machine Learning</span><div class="sec-line"></div></div>
+    <div class="grid" id="ai"></div>
+  </div>
+
+  <div class="section" style="animation-delay:.14s">
+    <div class="sec-head"><div class="sec-icon">🐍</div><span class="sec-title">Programming Languages</span><div class="sec-line"></div></div>
+    <div class="grid" id="lang"></div>
+  </div>
+
+  <div class="section" style="animation-delay:.20s">
+    <div class="sec-head"><div class="sec-icon">🌐</div><span class="sec-title">Web &amp; Frameworks</span><div class="sec-line"></div></div>
+    <div class="grid" id="web"></div>
+  </div>
+
+  <div class="section" style="animation-delay:.26s">
+    <div class="sec-head"><div class="sec-icon">📱</div><span class="sec-title">Mobile &amp; Data</span><div class="sec-line"></div></div>
+    <div class="grid" id="data"></div>
+  </div>
+
+  <div class="section" style="animation-delay:.32s">
+    <div class="sec-head"><div class="sec-icon">💡</div><span class="sec-title">Soft Skills</span><div class="sec-line"></div></div>
+    <div class="tags" id="soft"></div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+var ai=[
+  {icon:"🧠",name:"Artificial Intelligence",desc:"Intelligent systems that analyze data and make human-like decisions."},
+  {icon:"🤖",name:"Machine Learning",desc:"Training models to learn patterns from data without explicit programming."},
+  {icon:"👁️",name:"Computer Vision",desc:"Teaching computers to understand images and video content."},
+  {icon:"🧍",name:"Pose Detection",desc:"Detecting human body positions using keypoints — used in yoga projects."},
+  {icon:"✋",name:"Gesture Recognition",desc:"Identifying hand movements and converting them into meaningful output."}
+];
+var lang=[
+  {icon:"🐍",name:"Python",desc:"Primary language for AI, backend logic, and model implementation."},
+  {icon:"🌐",name:"JavaScript",desc:"Dynamic interactivity — buttons, updates, camera handling."},
+  {icon:"🐘",name:"PHP",desc:"Backend language for building dynamic web applications."},
+  {icon:"☕",name:"Java",desc:"Android development and object-oriented programming."}
+];
+var web=[
+  {icon:"🧾",name:"HTML",desc:"Structuring web pages — headings, buttons, and layouts."},
+  {icon:"🎨",name:"CSS",desc:"Styling websites with colors, layouts, and animations."},
+  {icon:"🖥️",name:"Frontend",desc:"The visible, interactive part of a website."},
+  {icon:"⚙️",name:"Backend",desc:"Logic, data processing, and server-side operations."},
+  {icon:"🔥",name:"Flask",desc:"Lightweight Python framework connecting AI with the frontend."},
+  {icon:"🌿",name:"Django",desc:"Python framework for scalable web applications."},
+  {icon:"🔗",name:"APIs",desc:"Connecting systems and exchanging data between services."},
+  {icon:"🎯",name:"UI/UX",desc:"Designing user-friendly and visually appealing interfaces."}
+];
+var data=[
+  {icon:"📱",name:"Android",desc:"Mobile apps with user interaction and database features."},
+  {icon:"🗄️",name:"MongoDB",desc:"NoSQL database for storing and managing application data."},
+  {icon:"🧩",name:"Databases",desc:"Managing and organizing data efficiently in applications."},
+  {icon:"🔄",name:"CRUD",desc:"Create, Read, Update, and Delete operations in applications."}
+];
+var soft=[
+  {icon:"🧠",name:"Problem Solving"},
+  {icon:"🐞",name:"Debugging"},
+  {icon:"💬",name:"Communication"},
+  {icon:"🎨",name:"Creativity"}
+];
+var counts=[
+  {num:5,lbl:"AI Skills"},
+  {num:4,lbl:"Languages"},
+  {num:8,lbl:"Frameworks"},
+  {num:4,lbl:"Soft Skills"}
+];
+var bar=document.getElementById('count-bar');
+counts.forEach(function(c,i){
+  if(i>0){var sep=document.createElement('div');sep.className='count-sep';bar.appendChild(sep)}
+  var item=document.createElement('div');item.className='count-item';
+  item.innerHTML='<div class="count-num">'+c.num+'</div><div class="count-lbl">'+c.lbl+'</div>';
+  bar.appendChild(item);
+});
+function cards(items,id,base){
+  var g=document.getElementById(id);
+  items.forEach(function(s,i){
+    var d=document.createElement('div');d.className='skill-card';
+    d.style.animationDelay=(base+i*0.055)+'s';
+    d.innerHTML='<div class="card-stripe"></div><span class="ci">'+s.icon+'</span><div class="cn">'+s.name+'</div><div class="cd">'+s.desc+'</div>';
+    g.appendChild(d);
+  });
+}
+function tags(items,id,base){
+  var g=document.getElementById(id);
+  items.forEach(function(s,i){
+    var t=document.createElement('div');t.className='tag';
+    t.style.animationDelay=(base+i*0.07)+'s';
+    t.innerHTML='<span class="ti">'+s.icon+'</span>'+s.name;
+    g.appendChild(t);
+  });
+}
+cards(ai,'ai',.12);
+cards(lang,'lang',.18);
+cards(web,'web',.24);
+cards(data,'data',.30);
+tags(soft,'soft',.36);
+</script>
+</body>
+</html>

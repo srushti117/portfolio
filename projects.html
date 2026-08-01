@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Srushti Dongare</title>
+    <meta name="description" content="AI, machine learning, and full stack development projects by Srushti Dongare." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,900;1,900&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        .projects-container {
+            position: relative;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 56px 6rem;
+            z-index: 2;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+            gap: 2.6rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 18px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            border: 1.5px solid rgba(200, 16, 46, 0.12);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+            opacity: 0;
+            transform: translateY(50px);
+            animation: cardFadeIn 0.8s ease-out forwards;
+        }
+
+        .project-card:nth-child(1) { animation-delay: 0.1s; }
+        .project-card:nth-child(2) { animation-delay: 0.2s; }
+        .project-card:nth-child(3) { animation-delay: 0.3s; }
+        .project-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes cardFadeIn { to { opacity: 1; transform: translateY(0); } }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--red);
+            box-shadow: 0 26px 60px rgba(200, 16, 46, 0.18);
+        }
+
+        .project-images {
+            position: relative;
+            height: 300px;
+            background: var(--bg);
+            overflow: hidden;
+        }
+
+        .image-carousel {
+            display: flex;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .project-image-item {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--red) 0%, var(--red-deep) 100%);
+        }
+
+        .project-image-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-icon {
+            position: absolute;
+            font-size: 4.5rem;
+            opacity: 0.18;
+            transition: all 0.5s ease;
+        }
+
+        .project-card:hover .project-icon {
+            transform: scale(1.2) rotate(8deg);
+            opacity: 0.28;
+        }
+
+        .image-dots {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+            z-index: 5;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid var(--white);
+        }
+
+        .dot.active { background: var(--white); transform: scale(1.3); }
+
+        .image-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.35);
+            color: var(--white);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            z-index: 5;
+            opacity: 0;
+        }
+
+        .project-card:hover .image-nav { opacity: 1; }
+        .image-nav:hover { background: var(--red); }
+        .image-nav.prev { left: 1rem; }
+        .image-nav.next { right: 1rem; }
+
+        .project-content { padding: 1.9rem 2rem 2.2rem; }
+
+        .project-number {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.78rem;
+            color: var(--red);
+            letter-spacing: 0.2em;
+            margin-bottom: 0.7rem;
+        }
+
+        .project-title {
+            font-family: var(--font-serif);
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--black);
+            margin-bottom: 0.8rem;
+            line-height: 1.25;
+        }
+
+        .project-description {
+            font-size: 0.88rem;
+            line-height: 1.75;
+            color: var(--ink-70);
+            margin-bottom: 1.3rem;
+        }
+
+        .tech-stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.3rem; }
+
+        .tech-tag {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.38rem 0.85rem;
+            background: rgba(200, 16, 46, 0.06);
+            color: var(--red-deep);
+            border: 1px solid rgba(200, 16, 46, 0.2);
+            border-radius: 100px;
+            transition: all 0.25s ease;
+        }
+
+        .tech-tag:hover { background: var(--red); color: var(--white); border-color: var(--red); }
+
+        .key-features {
+            margin-bottom: 1.4rem;
+            padding: 0.9rem 1rem;
+            background: rgba(200, 16, 46, 0.05);
+            border-left: 3px solid var(--red);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .features-title {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--red);
+            margin-bottom: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .features-list { list-style: none; font-size: 0.8rem; color: var(--ink-70); }
+        .features-list li { padding-left: 1.1rem; position: relative; margin-bottom: 0.4rem; }
+        .features-list li:before { content: "→"; position: absolute; left: 0; color: var(--red); font-weight: bold; }
+
+        .project-actions { display: flex; gap: 0.8rem; }
+        .project-actions .btn-main, .project-actions .btn-outline { flex: 1; text-align: center; font-size: 10px; padding: 0.85rem 1rem; }
+
+        @media (max-width: 1100px) {
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 700px) {
+            .projects-container { padding: 0 24px 4rem; }
+            .project-images { height: 230px; }
+            .project-actions { flex-direction: column; }
+            /* hover never fires on touch — keep nav arrows visible */
+            .image-nav { opacity: 1; background: rgba(0, 0, 0, 0.45); }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a class="nav-logo" href="index.html">Srushti</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutme.html">About</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html" class="active">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <div class="nav-backdrop" id="navBackdrop"></div>
+
+    <header class="page-header" style="text-align:center;">
+        <span class="eyebrow">Portfolio</span>
+        <h1 class="page-title">My <em>Work</em></h1>
+        <p class="page-subtitle" style="margin-left:auto;margin-right:auto;">Innovative projects combining AI, machine learning, and creative problem-solving</p>
+    </header>
+
+    <div class="projects-container">
+        <div class="projects-grid">
+
+            <!-- Project 1: ASANA AI -->
+            <article class="project-card">
+                <div class="project-images">
+                    <button class="image-nav prev" onclick="changeImage(this, -1)">‹</button>
+                    <button class="image-nav next" onclick="changeImage(this, 1)">›</button>
+                    <div class="image-carousel">
+                        <div class="project-image-item">
+                             <img src="images/asana-1.jpg" alt="ASANA AI Screenshot 1">
+                        </div>
+                        <div class="project-image-item">
+                             <img src="images/asana-2.jpg.jpg" alt="ASANA AI Screenshot 2">
+                        </div>
+                    </div>
+                    <div class="image-dots">
+                        <span class="dot active" onclick="goToImage(this, 0)"></span>
+                        <span class="dot" onclick="goToImage(this, 1)"></span>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <div class="project-number">PROJECT 01</div>
+                    <h2 class="project-title">AI Yoga Pose Detection &amp; Guidance System (ASANA AI)</h2>
+                    <p class="project-description">
+                        An AI-powered web application that detects and analyzes yoga poses in real-time using computer vision.
+                        Provides live feedback, accuracy percentage, and pose correction suggestions with voice guidance and
+                        performance scoring.
+                    </p>
+
+                    <div class="key-features">
+                        <div class="features-title">Key Features</div>
+                        <ul class="features-list">
+                            <li>Real-time pose detection for 6+ asanas</li>
+                            <li>Live accuracy percentage & corrections</li>
+                            <li>Voice guidance & performance scoring</li>
+                            <li>Adaptive to lighting & environments</li>
+                        </ul>
+                    </div>
+
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">OpenCV</span>
+                        <span class="tech-tag">ML</span>
+                        <span class="tech-tag">JavaScript</span>
+                    </div>
+
+                    <div class="project-actions">
+                        <a href="#" class="btn-main">View Project</a>
+                        <a href="#" class="btn-outline">Source Code</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Project 2: Sign Language Detection -->
+            <article class="project-card">
+                <div class="project-images">
+                    <button class="image-nav prev" onclick="changeImage(this, -1)">‹</button>
+                    <button class="image-nav next" onclick="changeImage(this, 1)">›</button>
+                    <div class="image-carousel">
+                        <div class="project-image-item">
+                             <img src="images/sign_project1.jpg" alt="Sign Language Detection Screenshot 1">
+                        </div>
+                        <div class="project-image-item">
+                             <img src="images/sign_project2.jpg" alt="Sign Language Detection Screenshot 2">
+                        </div>
+                    </div>
+                    <div class="image-dots">
+                        <span class="dot active" onclick="goToImage(this, 0)"></span>
+                        <span class="dot" onclick="goToImage(this, 1)"></span>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <div class="project-number">PROJECT 02</div>
+                    <h2 class="project-title">Sign Language Detection System</h2>
+                    <p class="project-description">
+                        A real-time sign language recognition system using computer vision and ML to detect hand gestures
+                        and interpret them into readable text, bridging communication gaps for hearing/speech-impaired individuals.
+                    </p>
+
+                    <div class="key-features">
+                        <div class="features-title">Key Features</div>
+                        <ul class="features-list">
+                            <li>Real-time hand gesture detection</li>
+                            <li>Alphabet/sign recognition</li>
+                            <li>Text output generation</li>
+                            <li>Scalable for sentence interpretation</li>
+                        </ul>
+                    </div>
+
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">OpenCV</span>
+                        <span class="tech-tag">MediaPipe</span>
+                        <span class="tech-tag">TensorFlow</span>
+                        <span class="tech-tag">ML</span>
+                    </div>
+
+                    <div class="project-actions">
+                        <a href="#" class="btn-main">View Project</a>
+                        <a href="#" class="btn-outline">Source Code</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Project 3: Pet Care Mobile App -->
+            <article class="project-card">
+                <div class="project-images">
+                    <button class="image-nav prev" onclick="changeImage(this, -1)">‹</button>
+                    <button class="image-nav next" onclick="changeImage(this, 1)">›</button>
+                    <div class="image-carousel">
+                        <div class="project-image-item">
+                            <img src="images/petcare-app-1.jpg" alt="Pet Care App Screenshot 1">
+                        </div>
+                        <div class="project-image-item">
+                             <img src="images/Collage maker project.png" alt="Pet Care App Screenshot 2">
+                        </div>
+                    </div>
+                    <div class="image-dots">
+                        <span class="dot active" onclick="goToImage(this, 0)"></span>
+                        <span class="dot" onclick="goToImage(this, 1)"></span>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <div class="project-number">PROJECT 03</div>
+                    <h2 class="project-title">Pet Care Service Mobile App</h2>
+                    <p class="project-description">
+                        Android application providing comprehensive pet care services with booking management and user interaction.
+                        Features full CRUD operations for efficient pet-related data management.
+                    </p>
+
+                    <div class="key-features">
+                        <div class="features-title">Key Features</div>
+                        <ul class="features-list">
+                            <li>Service booking & management</li>
+                            <li>Full CRUD operations</li>
+                            <li>Structured database integration</li>
+                            <li>Intuitive user interface</li>
+                        </ul>
+                    </div>
+
+                    <div class="tech-stack">
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">Android Studio</span>
+                        <span class="tech-tag">SQLite</span>
+                        <span class="tech-tag">XML</span>
+                    </div>
+
+                    <div class="project-actions">
+                        <a href="#" class="btn-main">View Project</a>
+                        <a href="#" class="btn-outline">Source Code</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Project 4: Pet Care Website -->
+            <article class="project-card">
+                <div class="project-images">
+                    <button class="image-nav prev" onclick="changeImage(this, -1)">‹</button>
+                    <button class="image-nav next" onclick="changeImage(this, 1)">›</button>
+                    <div class="image-carousel">
+                        <div class="project-image-item">
+                           <img src="images/petcare-web-1.jpg" alt="Pet Care Website Screenshot 1">
+                        </div>
+                        <div class="project-image-item">
+                             <img src="images/petcare-web-2.jpg" alt="Pet Care Website Screenshot 2">
+                        </div>
+                    </div>
+                    <div class="image-dots">
+                        <span class="dot active" onclick="goToImage(this, 0)"></span>
+                        <span class="dot" onclick="goToImage(this, 1)"></span>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <div class="project-number">PROJECT 04</div>
+                    <h2 class="project-title">Pet Care Website</h2>
+                    <p class="project-description">
+                        Dynamic web platform for pet care services allowing users to explore services and manage data through
+                        a backend-connected interface with complete database integration.
+                    </p>
+
+                    <div class="key-features">
+                        <div class="features-title">Key Features</div>
+                        <ul class="features-list">
+                            <li>Service exploration & management</li>
+                            <li>Database integration</li>
+                            <li>Dynamic data handling</li>
+                            <li>User-friendly interface</li>
+                        </ul>
+                    </div>
+
+                    <div class="tech-stack">
+                        <span class="tech-tag">PHP</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">HTML</span>
+                        <span class="tech-tag">CSS</span>
+                        <span class="tech-tag">JavaScript</span>
+                    </div>
+
+                    <div class="project-actions">
+                        <a href="#" class="btn-main">View Project</a>
+                        <a href="#" class="btn-outline">Source Code</a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function changeImage(button, direction) {
+            const card = button.closest('.project-card');
+            const carousel = card.querySelector('.image-carousel');
+            const dots = card.querySelectorAll('.dot');
+            const totalImages = dots.length;
+
+            let currentIndex = Array.from(dots).findIndex(dot => dot.classList.contains('active'));
+
+            let newIndex = currentIndex + direction;
+            if (newIndex < 0) newIndex = totalImages - 1;
+            if (newIndex >= totalImages) newIndex = 0;
+
+            carousel.style.transform = `translateX(-${newIndex * 100}%)`;
+
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === newIndex);
+            });
+        }
+
+        function goToImage(dotElement, index) {
+            const card = dotElement.closest('.project-card');
+            const carousel = card.querySelector('.image-carousel');
+            const dots = card.querySelectorAll('.dot');
+
+            carousel.style.transform = `translateX(-${index * 100}%)`;
+
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-card').forEach(card => observer.observe(card));
+    </script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Srushti Dongare</title>
+    <meta name="description" content="Get in touch with Srushti Dongare for projects, collaboration, or opportunities." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,900;1,900&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        .contact-section {
+            padding: 150px 56px 5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-header { text-align: center; margin-bottom: 4rem; }
+        .contact-header .page-subtitle { margin-left: auto; margin-right: auto; }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .form-panel {
+            position: relative;
+            border: 3px solid var(--black);
+            border-radius: 16px;
+            background: var(--white);
+            padding: 2.6rem;
+            box-shadow: 12px 12px 0 var(--red);
+            transition: box-shadow 0.4s cubic-bezier(0.23, 1, 0.32, 1), transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .form-panel:hover {
+            box-shadow: 16px 16px 0 var(--red);
+            transform: translate(-2px, -2px);
+        }
+
+        .form-group { margin-bottom: 1.6rem; }
+
+        label {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 0.6rem;
+            color: var(--black);
+            transition: color 0.2s ease;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.85rem 1.05rem;
+            border: 2px solid rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            background: var(--bg);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            color: var(--black);
+            transition: all 0.25s ease;
+            outline: none;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--red);
+            background: var(--white);
+            box-shadow: 0 5px 20px rgba(200, 16, 46, 0.15);
+        }
+
+        textarea { resize: vertical; min-height: 130px; }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.05rem 2rem;
+            background: var(--red);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover { background: var(--red-deep); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(200,16,46,0.3); }
+        .submit-btn:disabled { opacity: 0.6; cursor: default; }
+
+        .success-message {
+            display: none;
+            background: rgba(200, 16, 46, 0.08);
+            color: var(--red-deep);
+            border: 2px solid var(--red);
+            padding: 1rem 1.2rem;
+            border-radius: 8px;
+            margin-bottom: 1.6rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .success-message.show { display: block; animation: fadeUp 0.4s ease; }
+
+        /* Info cards */
+        .info-cards { display: flex; flex-direction: column; gap: 1.2rem; }
+
+        .info-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.4rem 1.5rem;
+            border-radius: 14px;
+        }
+
+        .info-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--red);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .info-card:hover .info-icon { transform: rotate(-8deg) scale(1.08); }
+
+        .info-title {
+            font-family: var(--font-serif);
+            font-weight: 900;
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+            color: var(--black);
+        }
+
+        .info-detail { font-size: 0.85rem; color: var(--ink-70); line-height: 1.6; }
+        .info-detail a { color: var(--red); text-decoration: none; font-weight: 600; }
+        .info-detail a:hover { text-decoration: underline; }
+
+        /* Social */
+        .social-section { text-align: center; }
+        .social-title {
+            font-family: var(--font-serif);
+            font-weight: 900;
+            font-size: 1.4rem;
+            margin-bottom: 1.6rem;
+            color: var(--black);
+        }
+        .social-links { display: flex; justify-content: center; gap: 1.1rem; flex-wrap: wrap; }
+
+        .social-link {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--black);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .social-link:hover { background: var(--red); transform: translateY(-6px) rotate(6deg); box-shadow: 0 14px 26px rgba(200,16,46,0.35); }
+
+        @media (max-width: 900px) {
+            .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+        }
+        @media (max-width: 700px) {
+            .contact-section { padding: 130px 24px 4rem; }
+            .form-panel { padding: 2rem 1.6rem; box-shadow: 8px 8px 0 var(--red); }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a class="nav-logo" href="index.html">Srushti</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutme.html">About</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+    </nav>
+    <div class="nav-backdrop" id="navBackdrop"></div>
+
+    <section class="contact-section">
+        <div class="contact-header">
+            <span class="eyebrow">Get In Touch</span>
+            <h1 class="page-title">Let's <em>Talk</em></h1>
+            <p class="page-subtitle">
+                Have a project in mind? Let's create something amazing together.
+                Drop me a message and I'll get back to you soon!
+            </p>
+        </div>
+
+        <div class="contact-grid">
+            <div class="form-panel">
+                <div class="success-message" id="successMessage">
+                    ✓ Message sent successfully! I'll get back to you soon.
+                </div>
+                <div class="success-message" id="errorMessage" style="border-color:#8f0b20;color:#8f0b20;">
+                    ✗ Something went wrong — please try again or email me directly.
+                </div>
+
+                <form id="contactForm">
+                    <input type="hidden" name="_subject" id="formsubmitSubject" value="New Portfolio Contact">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_template" value="table">
+
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="name@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Select a subject</option>
+                            <option value="project">New Project</option>
+                            <option value="collaboration">Collaboration</option>
+                            <option value="job">Job Opportunity</option>
+                            <option value="question">General Question</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" required placeholder="Tell me about your project..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+
+            <div class="info-section">
+                <div class="info-cards">
+                    <div class="info-card panel">
+                        <div class="info-icon">📧</div>
+                        <div>
+                            <h3 class="info-title">Email</h3>
+                            <p class="info-detail">
+                                <a href="mailto:srushtidongare99@gmail.com">srushtidongare99@gmail.com</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="info-card panel">
+                        <div class="info-icon">📱</div>
+                        <div>
+                            <h3 class="info-title">Phone</h3>
+                            <p class="info-detail">
+                                <a href="tel:+919324584424">+91 93245 84424</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="info-card panel">
+                        <div class="info-icon">📍</div>
+                        <div>
+                            <h3 class="info-title">Location</h3>
+                            <p class="info-detail">Kalyan, Maharashtra<br>India</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card panel">
+                        <div class="info-icon">⏰</div>
+                        <div>
+                            <h3 class="info-title">Working Hours</h3>
+                            <p class="info-detail">
+                                Mon – Fri: 9:00 AM – 6:00 PM<br>
+                                Weekend: By Appointment
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="social-section">
+            <h2 class="social-title">Connect With Me</h2>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/srushti-dongare/" class="social-link" aria-label="LinkedIn">Li</a>
+                <a href="https://github.com/srushti117" class="social-link" aria-label="GitHub">Gh</a>
+                <a href="https://x.com/SrushtiSr60230" class="social-link" aria-label="Twitter">X</a>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        const form = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+        const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/srushtidongare99@gmail.com';
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const subjectField = document.getElementById('subject');
+            const subjectLabel = subjectField.options[subjectField.selectedIndex].text;
+            document.getElementById('formsubmitSubject').value = `Portfolio Contact: ${subjectLabel}`;
+
+            const submitBtn = form.querySelector('.submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending…';
+            errorMessage.classList.remove('show');
+
+            fetch(FORMSUBMIT_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Accept': 'application/json' },
+                body: new FormData(form)
+            })
+                .then((res) => {
+                    if (!res.ok) throw new Error('Request failed');
+                    successMessage.classList.add('show');
+                    form.reset();
+                })
+                .catch(() => {
+                    errorMessage.classList.add('show');
+                })
+                .finally(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Send Message';
+                    setTimeout(() => {
+                        successMessage.classList.remove('show');
+                        errorMessage.classList.remove('show');
+                    }, 6000);
+                });
+        });
+
+        document.querySelectorAll('input, textarea, select').forEach(input => {
+            input.addEventListener('focus', function() {
+                const lbl = this.closest('.form-group').querySelector('label');
+                lbl.style.color = 'var(--red)';
+            });
+            input.addEventListener('blur', function() {
+                const lbl = this.closest('.form-group').querySelector('label');
+                lbl.style.color = 'var(--black)';
+            });
+        });
+    </script>
+</body>
+</html>
